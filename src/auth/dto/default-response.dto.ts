@@ -8,5 +8,5 @@ export class DefaultResponseDto {
 
   @ApiProperty({ description: 'Response contents', example: '' })
   @IsNotEmpty()
-  contents: string;
+  contents: any;
 }

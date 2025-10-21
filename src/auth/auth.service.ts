@@ -37,24 +37,8 @@ export class AuthService {
       throw new UnauthorizedException(error.message);
     }
     const user = await this.userRepository.createUser(args.authCredentialsDto);
-    const payload = { id: user.id, customId: user.customId, email: user.email, role: user.role };
-    const accessToken = this.jwtService.sign(payload);
-    return { accessToken };
+    return { statusCode: '200', contents: user };
   }
 
-    const { customId, name, email, password } = authCredentialDto;
-const salt = await bcrypt.genSalt();
-const hashedPassword = await bcrypt.hash(password, salt);
-const user = this.userRepository.create({ customId, name, email, password: hashedPassword });
-try {
-  await this.userRepository.save(user);
-  return user;
-} catch (error) {
-  if (error.code === '23505') {
-    throw new UnauthorizedException('Username already exists');
-  } else {
-    throw new UnauthorizedException();
-  }
-}
-  }
+
 }
