@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { AuthTokenMiddleware } from './auth/authToken.middleware';
 import * as dotenv from 'dotenv';
 import { resolve } from 'path';
+import { User } from './pages/users/user.entity';
 
 dotenv.config({ path: resolve(__dirname, '../.env') });
 
@@ -25,7 +26,15 @@ console.log(process.env.JWT_SECRET);
       envFilePath: '.env',
     }),
     TypeOrmModule.forRoot({
-      //数据库配置
+      type: 'mariadb',
+      host: 'localhost',
+      port: 3307,
+      username: 'root',
+      password: '250416',
+      database: 'nest',
+      timezone: '+08:00',
+      entities: [User,],
+      synchronize: true,
     }),
     AuthModule,
   ]

@@ -20,8 +20,8 @@ export class AuthTokenMiddleware implements NestMiddleware {
 
       // user = await this.userRepository.findOne({ where : {customId : decoded.customId} });
       user = decoded;
-    } catch (e) { }
-
+    } catch (e) {
+    }
     return user;
   }
 
